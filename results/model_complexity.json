@@ -1,0 +1,62 @@
+{
+  "pg_tza_net": {
+    "params_M": 29.83,
+    "trainable_M": 29.83,
+    "latency_ms": 11.04,
+    "fps": 90.6
+  },
+  "resnet50": {
+    "params_M": 23.51,
+    "trainable_M": 23.51,
+    "latency_ms": 5.23,
+    "fps": 191.2
+  },
+  "densenet201": {
+    "params_M": 18.1,
+    "trainable_M": 18.1,
+    "latency_ms": 23.5,
+    "fps": 42.5
+  },
+  "efficientnetv2_s": {
+    "params_M": 20.18,
+    "trainable_M": 20.18,
+    "latency_ms": 14.53,
+    "fps": 68.8
+  },
+  "convnext_tiny": {
+    "params_M": 27.82,
+    "trainable_M": 27.82,
+    "latency_ms": 4.56,
+    "fps": 219.1
+  },
+  "pvt_v2_b2": {
+    "params_M": 24.85,
+    "trainable_M": 24.85,
+    "latency_ms": 9.44,
+    "fps": 106.0
+  },
+  "swinv2_tiny": {
+    "params_M": 27.58,
+    "trainable_M": 27.58,
+    "latency_ms": 11.96,
+    "fps": 83.6
+  },
+  "inception_unet_mt": {
+    "params_M": 9.67,
+    "trainable_M": 9.67,
+    "latency_ms": 9.05,
+    "fps": 110.5
+  },
+  "emcad_mt": {
+    "params_M": 13.99,
+    "trainable_M": 13.99,
+    "latency_ms": 6.83,
+    "fps": 146.5
+  },
+  "ukan_mt": {
+    "params_M": 22.48,
+    "trainable_M": 22.48,
+    "latency_ms": 5.72,
+    "fps": 174.8
+  }
+}

@@ -1,0 +1,27 @@
+# Python byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Datasets & large binary archives (downloaded via scripts/download_datasets.py)
+data/
+*.npz
+*.parquet
+*.zip
+
+# Model checkpoints & training logs
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+logs/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

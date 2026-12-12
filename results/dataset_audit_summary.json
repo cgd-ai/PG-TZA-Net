@@ -1,0 +1,79 @@
+{
+  "BUS-BRA": {
+    "total_images": 1875,
+    "unique_patients": 1064,
+    "benign": 1268,
+    "malignant": 607,
+    "normal": 0,
+    "birads_counts": {
+      "4": 693,
+      "2": 562,
+      "3": 463,
+      "5": 157
+    },
+    "scanner_counts": {
+      "GE Logiq 7 @10-14MHz": 902,
+      "GE Logiq 5 @10-12MHz": 809,
+      "Toshiba Aplio 300 @12-14 MHz": 139,
+      "U-Systems @10-14MHz": 25
+    },
+    "zero_patient_leakage_verified": true
+  },
+  "BUSI": {
+    "total_images": 780,
+    "unique_dhash_groups": 753,
+    "multi_lesion_masks_merged": 17,
+    "normal": 133,
+    "benign": 437,
+    "malignant": 210,
+    "zero_dhash_leakage_verified": true
+  },
+  "BrEaST": {
+    "total_images": 256,
+    "unique_patients": 256,
+    "normal": 4,
+    "benign": 154,
+    "malignant": 98,
+    "birads_counts": {
+      "4c": 49,
+      "4b": 46,
+      "5": 46,
+      "4a": 44,
+      "3": 37,
+      "2": 30,
+      "1": 4
+    },
+    "posterior_feature_counts": {
+      "no": 159,
+      "shadowing": 50,
+      "enhancement": 36,
+      "combined": 7,
+      "not applicable": 4
+    },
+    "margin_counts": {
+      "circumscribed": 115,
+      "not circumscribed - indistinct": 52,
+      "not circumscribed - angular&indistinct": 23,
+      "not circumscribed - spiculated&indistinct": 11,
+      "not circumscribed - microlobulated&indistinct": 11,
+      "not circumscribed - microlobulated": 10,
+      "not circumscribed - spiculated&microlobulated&indistinct": 6,
+      "not circumscribed - spiculated&angular&indistinct": 5,
+      "not circumscribed - spiculated": 5,
+      "not applicable": 4,
+      "not circumscribed - spiculated&angular&microlobulated&indistinct": 4,
+      "not circumscribed - angular": 3,
+      "not circumscribed - angular&microlobulated&indistinct": 3,
+      "not circumscribed - spiculated&angular": 2,
+      "not circumscribed - angular&microlobulated": 2
+    }
+  },
+  "BUS-UCLM": {
+    "total_images": 683,
+    "unique_patients": 38,
+    "normal": 419,
+    "benign": 174,
+    "malignant": 90
+  },
+  "total_scans_across_4_centers": 3594
+}

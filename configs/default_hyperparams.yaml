@@ -1,0 +1,53 @@
+# Default Hyperparameter Configuration for PG-TZA-Net (Matches Section 4.2 of Manuscript)
+
+data:
+  image_size: 256
+  num_folds: 5
+  dev_train_val_folds: 7            # ~85.7% train / 14.3% val inside 80% non-test patients
+  busi_dhash_dedup: true            # 64-bit dHash perceptual grouping (753 unique groups)
+  physics_preserving_augment:
+    horizontal_flip_prob: 0.50
+    vertical_flip_prob: 0.00        # Strictly forbidden to preserve +y axial beam physics
+    affine_prob: 0.75
+    rotation_deg: [-12.0, 12.0]
+    scale_range: [0.90, 1.10]
+    translate_frac: [-0.05, 0.05]
+    gamma_gain_prob: 0.50
+    gamma_range: [0.85, 1.17]
+    gain_range: [0.92, 1.08]
+    multiplicative_speckle_prob: 0.35
+    speckle_sigma_range: [0.02, 0.07]
+
+model:
+  arch: pg_tza_net
+  backbone: convnext_tiny
+  fpn_dim: 160
+  use_wf_ssm: true                  # Orthogonal 2D Haar DWT soft-thresholding despeckling
+  use_seg_branch: true              # Annotation-free multi-scale FPN lesion probability map
+  use_tz_aca: true                  # Tri-Zone Anatomical Collaborative Attention
+  halo_kernel: 7                    # 28 px perilesional transition band at 256x256
+  ray_length: 16                    # 64 px downward posterior acoustic corridor at 256x256
+  init_axial_decay: 0.12
+  use_evidential: true              # Decoupled Subjective Logic Dirichlet Evidential Head
+  dropout: 0.20
+
+training:
+  epochs: 35
+  batch_size: 32
+  precision: bf16                   # Automatic fallback to fp16 / fp32 if bf16 unsupported
+  optimizer: adamw
+  backbone_lr: 1.8e-4
+  head_lr: 4.5e-4
+  weight_decay: 1.0e-4
+  warmup_epochs: 3
+  grad_clip_norm: 2.0
+  loss_weights:
+    label_smoothing: 0.05
+    lambda_edl: 0.30
+    edl_kl_scale: 0.15
+    edl_annealing_epochs: 17
+    lambda_seg: 0.65
+    lambda_cons: 0.15
+  validation_calibration:
+    temp_grid: [0.75, 1.55, 17]
+    ev_scale_grid: [0.50, 2.50, 11]

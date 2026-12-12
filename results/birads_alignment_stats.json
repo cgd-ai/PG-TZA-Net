@@ -1,0 +1,38 @@
+{
+  "posterior_response_mannwhitney_p": 0.18152645388477473,
+  "perilesional_response_mannwhitney_p": 0.3706242330225171,
+  "birads_malignancy_spearman_rho": 0.6307178448506551,
+  "birads_malignancy_spearman_p": 2.3295534758249614e-29,
+  "birads_group_summary": {
+    "2": {
+      "prob_malignant": 0.3129,
+      "uncertainty": 0.1799,
+      "label_2cls": 0.0
+    },
+    "3": {
+      "prob_malignant": 0.2844,
+      "uncertainty": 0.1941,
+      "label_2cls": 0.0
+    },
+    "4a": {
+      "prob_malignant": 0.2742,
+      "uncertainty": 0.1762,
+      "label_2cls": 0.0227
+    },
+    "4b": {
+      "prob_malignant": 0.448,
+      "uncertainty": 0.1623,
+      "label_2cls": 0.3478
+    },
+    "4c": {
+      "prob_malignant": 0.7396,
+      "uncertainty": 0.1373,
+      "label_2cls": 0.8367
+    },
+    "5": {
+      "prob_malignant": 0.865,
+      "uncertainty": 0.0919,
+      "label_2cls": 0.8696
+    }
+  }
+}
