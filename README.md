@@ -5,91 +5,6 @@
 [![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C.svg)](environment.yml)
 [![Reproducibility](https://img.shields.io/badge/Multi--Center_Cohorts-4_Public_Datasets_(N%3D3,594)-2E8B57.svg)](#3-public-multi-center-datasets--anti-leakage-protocol)
 
-Official PyTorch implementation, anti-leakage multi-center curation pipeline, statistical evaluation suite, and complete experiment logs for the manuscript:
-
-> **Physics-Guided Tri-Zone Collaborative Network with Calibrated Uncertainty for Cross-Center Breast Ultrasound Recognition**
-
-<p align="center">
-  <img src="assets/graphical_abstract.png" width="96%" alt="PG-TZA-Net Graphical Abstract"/>
-</p>
-
----
-
-## Table of Contents
-- [1. Methodological Highlights](#1-methodological-highlights)
-- [2. Repository Architecture](#2-repository-architecture)
-- [3. Public Multi-Center Datasets & Anti-Leakage Protocol](#3-public-multi-center-datasets--anti-leakage-protocol)
-- [4. Environment Installation](#4-environment-installation)
-- [5. Step-by-Step Reproducibility Guide](#5-step-by-step-reproducibility-guide)
-  - [Step 1: 10-Second Unit & Complexity Verification](#step-1-10-second-unit--complexity-verification)
-  - [Step 2: Automated Download & Leakage-Audited Curation](#step-2-automated-download--leakage-audited-curation)
-  - [Step 3: Training PG-TZA-Net or Any Single Baseline](#step-3-training-pg-tza-net-or-any-single-baseline)
-  - [Step 4: Reproducing the Full 34-Experiment Multi-GPU Suite](#step-4-reproducing-the-full-34-experiment-multi-gpu-suite)
-  - [Step 5: Regenerating Statistical Reports, Figures & LaTeX Tables](#step-5-regenerating-statistical-reports-figures--latex-tables)
-  - [Step 6: Annotation-Free Single-Image Clinical Inference](#step-6-annotation-free-single-image-clinical-inference)
-- [6. Main Benchmark Results Summary](#6-main-benchmark-results-summary)
-- [7. Citation & Acknowledgements](#7-citation--acknowledgements)
-
----
-
-## 1. Methodological Highlights
-
-<p align="center">
-  <img src="assets/fig1_architecture.png" width="96%" alt="PG-TZA-Net Overall Architecture"/>
-</p>
-
-Unlike natural optical images, clinical B-mode breast ultrasound (BUS) suffers from **multiplicative Rayleigh speckle noise**, **anisotropic infiltrative boundaries**, **directional axial acoustic shadowing/enhancement**, and **scanner-dependent domain shift**. **PG-TZA-Net** embeds domain-specific acoustic physics and ACR BI-RADS radiological priors into an annotation-free inference pipeline:
-
-1. **Wavelet-Frequency Speckle Suppression Module (`WF-SSM`)**: Applies exact orthogonal 2D Haar Discrete Wavelet Transforms (`DWT2D` / `IDWT2D`, reconstruction error $< 10^{-6}$) on shallow feature stages to decouple low-frequency parenchymal macro-structure ($X_{LL}$) from directional high-frequency subbands ($X_{LH, HL, HH}$) via cross-subband energy-conditioned soft-thresholding shrinkage and anisotropic edge modulation.
-2. **Annotation-Free FPN Segmentation & Tri-Zone Anatomical Collaborative Attention (`TZ-ACA`)**: Predicts soft lesion probability maps $\hat{M}$ automatically at test time (**zero manual ROI or bounding-box prompts required during inference**) to differentiably partition scans into:
-   - **Intralesional Core ($W_{\mathrm{in}}$)**: Internal hypoechogenicity, heterogeneity, and microcalcifications;
-   - **Perilesional Halo ($W_{\mathrm{peri}} = \mathcal{D}_k(\hat{M}) - \mathcal{E}_k(\hat{M})$)**: Spiculated margins and desmoplastic stromal infiltration;
-   - **Axial Posterior Acoustic Corridor ($W_{\mathrm{post}}$)**: Downward ($+y$) exponentially attenuated beam propagation capturing acoustic shadowing versus enhancement;
-   - **Global Parenchyma Fallback ($\mathbf{z}_{\mathrm{glob}}$)**: Smoothly handles lesion-free normal breast scans ($\hat{M} \to \mathbf{0}$) without degenerate division.
-3. **Decoupled Subjective Logic Dirichlet Evidential Head**: Factorizes Dirichlet concentrations $\alpha_k = s_{\mathrm{ev}} \cdot \pi_k(\tilde{\mathbf{z}}/\tau^*) + 1$ using zero-mean centered logits and a gradient-damped evidence-strength branch, achieving top discriminative accuracy alongside **2.49% multi-center Expected Calibration Error (ECE)** and closed-form epistemic vacuity $u = K/S$ for selective clinical deferral.
-
----
-
-## 2. Repository Architecture
-
-```text
-PG-TZA-Net/
-├── configs/
-│   └── default_hyperparams.yaml      # Complete training & architectural hyperparameters
-├── pg_tza/                           # Core PyTorch package
-│   ├── __init__.py
-│   ├── wavelet_physics.py            # HaarDWT2D, HaarIDWT2D, WFSSM & TZ-ACA modules
-│   ├── models.py                     # PGTZANet + 9 CNN / ViT / Multi-Task SOTA baselines
-│   ├── losses.py                     # Decoupled Dirichlet Evidential, Hybrid Dice-BCE & JS loss
-│   ├── datasets.py                   # Physics-preserving augmentation & anti-leakage splits
-│   ├── metrics.py                    # Stratified 5-fold DeLong test, ECE, Brier, AURC, DCA, DSC
-│   └── engine.py                     # Cross-platform 5-fold CV & external zero-shot engine
-├── scripts/
-│   ├── smoke_test.py                 # 10-second unit test (DWT invertibility + all 10 models)
-│   ├── download_datasets.py          # Automated downloader for BUS-BRA, BUSI, BrEaST, BUS-UCLM
-│   ├── prepare_datasets.py           # Anti-leakage audit, dHash grouping & 256x256 curation
-│   ├── train_eval.py                 # Single-experiment 5-fold training & external eval CLI
-│   ├── run_benchmark_suite.py        # Multi-GPU orchestrator for all 34 5-fold runs (170 models)
-│   ├── export_interpretability.py    # Grad-CAM, Tri-Zone overlays & BrEaST BI-RADS audit
-│   ├── generate_figures.py           # Reproduces statistical report & publication Figures 3–8
-│   ├── generate_tables.py            # Auto-generates LaTeX booktabs Tables 2–6
-│   └── infer_single_image.py         # Annotation-free single-image clinical inference demo
-├── results/                          # Pre-populated JSON logs from all 34 5-fold experiments
-│   ├── dataset_audit_summary.json    # Verified cohort & scanner counts (N = 3,594)
-│   ├── model_complexity.json         # Measured #Params (M), latency (ms), and throughput (FPS)
-│   ├── birads_alignment_stats.json   # BrEaST ACR BI-RADS statistical alignment results
-│   ├── master_statistical_report.json# Aggregated 5-fold, external, per-scanner & DeLong stats
-│   └── runs/                         # Individual fold-wise JSON logs for all 34 experiments
-├── assets/                           # Figures rendered in this README
-├── environment.yml                   # Conda environment specification
-├── requirements.txt                  # Pip dependency list
-├── CITATION.cff                      # Citation metadata
-└── LICENSE                           # MIT License
-```
-
----
-
-## 3. Public Multi-Center Datasets & Anti-Leakage Protocol
 
 All **3,594** B-mode ultrasound scans used in this study originate from four publicly accessible international clinical benchmarks:
 
@@ -104,7 +19,7 @@ All **3,594** B-mode ultrasound scans used in this study originate from four pub
 
 ---
 
-## 4. Environment Installation
+## 1. Environment Installation
 
 **Option A — Conda (Recommended):**
 ```bash
@@ -123,7 +38,7 @@ pip install -r requirements.txt
 
 ---
 
-## 5. Step-by-Step Reproducibility Guide
+## 2. Step-by-Step Reproducibility Guide
 
 ### Step 1: 10-Second Unit & Complexity Verification
 Before downloading any dataset, verify your PyTorch/CUDA installation, exact 2D Haar wavelet invertibility ($\|\mathcal{W}^{-1}(\mathcal{W}(X)) - X\|_\infty < 10^{-6}$), and forward/backward passes of **PG-TZA-Net** plus all 9 baselines:
@@ -214,7 +129,7 @@ python scripts/infer_single_image.py \
 
 ---
 
-## 6. Main Benchmark Results Summary
+## 3. Main Benchmark Results Summary
 
 ### A. Five-Fold Patient-Disjoint Cross-Validation on BUS-BRA ($N = 1,875$, $1,064$ Patients)
 
@@ -238,17 +153,6 @@ python scripts/infer_single_image.py \
 
 ---
 
-## 7. Citation & Acknowledgements
-
-If you use this codebase or benchmark configuration in your research, please cite our paper:
-
-```bibtex
-@article{Yi2026PGTZANet,
-  title   = {Physics-Guided Tri-Zone Collaborative Network with Calibrated Uncertainty for Cross-Center Breast Ultrasound Recognition},
-  author  = {Yi, Songjia},
-  journal = {Biomedical Signal Processing and Control},
-  year    = {2026}
-}
-```
+## Acknowledgements
 
 We gratefully acknowledge the clinical investigators who curated and publicly released the **BUS-BRA**, **BUSI**, **BrEaST**, and **BUS-UCLM** datasets.
