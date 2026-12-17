@@ -237,6 +237,8 @@ def main():
     ab_in_auc_r = rank_flags([x["cv"]["auc"]["mean"] for x in abls], True)
     ab_in_f1_r = rank_flags([x["cv"]["f1"]["mean"] for x in abls], True)
     ab_ece_r = rank_flags([x["cv"]["ece"]["mean"] for x in abls], False)
+    ab_dice_vals = [x["cv"]["dice"]["mean"] if "dice" in x["cv"] else -1.0 for x in abls]
+    ab_dice_r = rank_flags(ab_dice_vals, True)
     ab_br_r = rank_flags([x["ext_breast_ens"]["auc"] for x in abls], True)
     ab_uc_r = rank_flags([x["ext_uclm_ens"]["auc"] for x in abls], True)
 
@@ -255,7 +257,11 @@ def main():
         if idx == len(abls) - 1:
             lines.append("\\midrule")
         lbl = f"\\textbf{{{row['label']}}}" if idx == len(abls) - 1 else row["label"]
-        dice_s = fmt_ms(row["cv"]["dice"], bold=(idx == len(abls) - 1)) if "dice" in row["cv"] else "---"
+        dice_s = (
+            fmt_ms(row["cv"]["dice"], bold=(idx == ab_dice_r[0]), underline=(idx == ab_dice_r[1]))
+            if "dice" in row["cv"]
+            else "---"
+        )
         cells = [
             lbl,
             fmt_ms(row["cv"]["auc"], bold=(idx == ab_in_auc_r[0]), underline=(idx == ab_in_auc_r[1])),
