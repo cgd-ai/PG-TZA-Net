@@ -1,19 +1,26 @@
 cff-version: 1.2.0
-message: "If you find PG-TZA-Net useful in your research, please cite our paper."
+message: "If you find PG-TZA-Net useful in your research, please cite our work."
 title: "Physics-Guided Tri-Zone Collaborative Network with Calibrated Uncertainty for Cross-Center Breast Ultrasound Recognition"
 authors:
+  - family-names: "Wang"
+    given-names: "Xiaomin"
+    email: "3090103823@zju.edu.cn"
+    affiliation: "Prenatal Diagnosis Center, Women's Hospital, School of Medicine, Zhejiang University, Hangzhou 310000, China"
+  - family-names: "Chen"
+    given-names: "Guangda"
+    email: "cgdsss.ustc@vip.163.com"
+    affiliation: "NetEase Lingdong, Hangzhou 310000, China"
   - family-names: "Yi"
     given-names: "Songjia"
     email: "yisongjia@zju.edu.cn"
-    affiliation: "Department of Obstetrics, Women's Hospital, School of Medicine Zhejiang University, Hangzhou 310000, China"
+    affiliation: "Prenatal Diagnosis Center, Women's Hospital, School of Medicine, Zhejiang University, Hangzhou 310000, China"
 version: 1.0.0
-date-released: 2026-12-12
+date-released: 2026-12-23
 license: MIT
+repository-code: "https://github.com/cgd-ai/PG-TZA-Net"
 keywords:
-  - breast ultrasound
-  - computer-aided diagnosis
-  - wavelet despeckling
-  - tri-zone attention
-  - posterior acoustic shadowing
-  - evidential deep learning
-  - uncertainty calibration
+  - breast ultrasonography
+  - computer-assisted diagnosis
+  - wavelet analysis
+  - attention mechanism
+  - uncertainty quantification
